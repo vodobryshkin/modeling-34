@@ -133,7 +133,7 @@
 						<UnitType><![CDATA[NONE]]></UnitType>
 						<SdArray>false</SdArray>
 						<DefaultValue Class="CodeValue">
-							<Code><![CDATA[1
+							<Code><![CDATA[2
 ]]></Code>
 						</DefaultValue>
 						<ParameterEditor>
@@ -183,8 +183,7 @@
 						<UnitType><![CDATA[NONE]]></UnitType>
 						<SdArray>false</SdArray>
 						<DefaultValue Class="CodeValue">
-							<Code><![CDATA[9600
-]]></Code>
+							<Code><![CDATA[25000]]></Code>
 						</DefaultValue>
 						<ParameterEditor>
 							<Id>1797838588688</Id>
