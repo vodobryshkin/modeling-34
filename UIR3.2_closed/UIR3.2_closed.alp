@@ -134,7 +134,7 @@
 						<UnitType><![CDATA[NONE]]></UnitType>
 						<SdArray>false</SdArray>
 						<DefaultValue Class="CodeValue">
-							<Code><![CDATA[1]]></Code>
+							<Code><![CDATA[10]]></Code>
 						</DefaultValue>
 						<ParameterEditor>
 							<Id>1797856147697</Id>
@@ -158,7 +158,7 @@
 						<UnitType><![CDATA[NONE]]></UnitType>
 						<SdArray>false</SdArray>
 						<DefaultValue Class="CodeValue">
-							<Code><![CDATA[10]]></Code>
+							<Code><![CDATA[5000]]></Code>
 						</DefaultValue>
 						<ParameterEditor>
 							<Id>1797859242018</Id>
@@ -186,6 +186,78 @@
 						</DefaultValue>
 						<ParameterEditor>
 							<Id>1797859267572</Id>
+							<EditorContolType>TEXT_BOX</EditorContolType>
+							<MinSliderValue><![CDATA[0]]></MinSliderValue>
+							<MaxSliderValue><![CDATA[100]]></MaxSliderValue>
+							<DelimeterType>NO_DELIMETER</DelimeterType>
+						</ParameterEditor>
+					</Properties>                 
+				</Variable>
+				<Variable Class="Parameter">
+					<Id>1797881743723</Id>
+					<Name><![CDATA[b1]]></Name>
+					<X>65</X><Y>115</Y>
+					<Label><X>-9</X><Y>-22</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" ModificatorType="STATIC">
+						<Type><![CDATA[double]]></Type>
+						<UnitType><![CDATA[NONE]]></UnitType>
+						<SdArray>false</SdArray>
+						<DefaultValue Class="CodeValue">
+							<Code><![CDATA[5.0]]></Code>
+						</DefaultValue>
+						<ParameterEditor>
+							<Id>1797881743721</Id>
+							<EditorContolType>TEXT_BOX</EditorContolType>
+							<MinSliderValue><![CDATA[0]]></MinSliderValue>
+							<MaxSliderValue><![CDATA[100]]></MaxSliderValue>
+							<DelimeterType>NO_DELIMETER</DelimeterType>
+						</ParameterEditor>
+					</Properties>                 
+				</Variable>
+				<Variable Class="Parameter">
+					<Id>1797881787323</Id>
+					<Name><![CDATA[c1]]></Name>
+					<X>65</X><Y>155</Y>
+					<Label><X>-9</X><Y>-20</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" ModificatorType="STATIC">
+						<Type><![CDATA[int]]></Type>
+						<UnitType><![CDATA[NONE]]></UnitType>
+						<SdArray>false</SdArray>
+						<DefaultValue Class="CodeValue">
+							<Code><![CDATA[1]]></Code>
+						</DefaultValue>
+						<ParameterEditor>
+							<Id>1797881787321</Id>
+							<EditorContolType>TEXT_BOX</EditorContolType>
+							<MinSliderValue><![CDATA[0]]></MinSliderValue>
+							<MaxSliderValue><![CDATA[100]]></MaxSliderValue>
+							<DelimeterType>NO_DELIMETER</DelimeterType>
+						</ParameterEditor>
+					</Properties>                 
+				</Variable>
+				<Variable Class="Parameter">
+					<Id>1797883242378</Id>
+					<Name><![CDATA[lawU2]]></Name>
+					<X>65</X><Y>75</Y>
+					<Label><X>-21</X><Y>-23</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" ModificatorType="STATIC">
+						<Type><![CDATA[int]]></Type>
+						<UnitType><![CDATA[NONE]]></UnitType>
+						<SdArray>false</SdArray>
+						<DefaultValue Class="CodeValue">
+							<Code><![CDATA[2]]></Code>
+						</DefaultValue>
+						<ParameterEditor>
+							<Id>1797883242376</Id>
 							<EditorContolType>TEXT_BOX</EditorContolType>
 							<MinSliderValue><![CDATA[0]]></MinSliderValue>
 							<MaxSliderValue><![CDATA[100]]></MaxSliderValue>
@@ -647,7 +719,7 @@
 					<ReturnType><![CDATA[double]]></ReturnType>
 					<Id>1797859638209</Id>
 					<Name><![CDATA[saveResults]]></Name>
-					<X>-55</X><Y>115</Y>
+					<X>-55</X><Y>-25</Y>
 					<Label><X>-38</X><Y>-21</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -671,12 +743,159 @@ results_csv.println(
 results_csv.close();
 ]]></Body>
 				</Function>
+				<Function AccessType="default" StaticFunction="false">
+					<ReturnModificator>VOID</ReturnModificator>
+					<ReturnType><![CDATA[double]]></ReturnType>
+					<Id>1797882057131</Id>
+					<Name><![CDATA[saveBottleneckResults]]></Name>
+					<X>-260</X><Y>-20</Y>
+					<Label><X>-76</X><Y>-21</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Body><![CDATA[int completed = route0.countT();
+if (completed != cyclesLimit) return;
+
+double duration = time();
+double x = completed / duration;
+
+double u1 = d1.statsUtilization.mean(duration);
+double u2 = d2.statsUtilization.mean(duration);
+double u3 = d3.statsUtilization.mean(duration);
+double u4 = d4.statsUtilization.mean(duration);
+
+double lq1 = q1.statsSize.mean(duration);
+double lq2 = q2.statsSize.mean(duration);
+double lq3 = q3.statsSize.mean(duration);
+double lq4 = q4.statsSize.mean(duration);
+
+double waitPerCycle = (lq1 + lq2 + lq3 + lq4) / x;
+double stayPerCycle = M / x;
+
+int inNetwork =
+    q1.size() + d1.size() + q2.size() + d2.size()
+    + q3.size() + d3.size() + q4.size() + d4.size();
+
+bottleneckFile.println(
+    M + ";" + b1 + ";" + c1 + ";" + completed + ";"
+    + inNetwork + ";" + duration + ";" + x + ";"
+    + u1 + ";" + u2 + ";" + u3 + ";" + u4 + ";"
+    + lq1 + ";" + lq2 + ";" + lq3 + ";" + lq4 + ";"
+    + waitPerCycle + ";" + stayPerCycle
+);
+bottleneckFile.close();]]></Body>
+				</Function>
+				<Function AccessType="default" StaticFunction="false">
+					<ReturnModificator>RETURNS_VALUE</ReturnModificator>
+					<ReturnType><![CDATA[double]]></ReturnType>
+					<Id>1797883274825</Id>
+					<Name><![CDATA[sampleServiceU2]]></Name>
+					<X>-195</X><Y>115</Y>
+					<Label><X>-56</X><Y>-21</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Body><![CDATA[switch (lawU2) {
+    case 0:
+        return exponential(1.0 / 8.5);
+
+    case 1:
+        return exponential(1.0 / 4.25)
+             + exponential(1.0 / 4.25);
+
+    case 2:
+        if (randomTrue(6.0 / 7.0)) {
+            return exponential(1.0 / 4.25);
+        }
+        return exponential(1.0 / 34.0);
+
+    default:
+        throw new IllegalArgumentException("lawU2 должен быть 0, 1 или 2");
+}]]></Body>
+				</Function>
+				<Function AccessType="default" StaticFunction="false">
+					<ReturnModificator>VOID</ReturnModificator>
+					<ReturnType><![CDATA[double]]></ReturnType>
+					<Id>1797883606515</Id>
+					<Name><![CDATA[saveLawResults]]></Name>
+					<X>-340</X><Y>50</Y>
+					<Label><X>-57</X><Y>-24</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Body><![CDATA[int completed = route0.countT();
+if (completed != cyclesLimit) return;
+
+double duration = time();
+double x = completed / duration;
+
+int nServiceU2 = serviceU2Stats.count();
+double meanServiceU2 = serviceU2Stats.mean();
+double cvServiceU2 = meanServiceU2 > 0
+    ? serviceU2Stats.deviation() / meanServiceU2
+    : Double.NaN;
+
+double u1 = d1.statsUtilization.mean(duration);
+double u2 = d2.statsUtilization.mean(duration);
+double u3 = d3.statsUtilization.mean(duration);
+double u4 = d4.statsUtilization.mean(duration);
+
+double lq1 = q1.statsSize.mean(duration);
+double lq2 = q2.statsSize.mean(duration);
+double lq3 = q3.statsSize.mean(duration);
+double lq4 = q4.statsSize.mean(duration);
+
+double waitPerCycle = (lq1 + lq2 + lq3 + lq4) / x;
+double stayPerCycle = M / x;
+
+int inNetwork =
+    q1.size() + d1.size() + q2.size() + d2.size()
+    + q3.size() + d3.size() + q4.size() + d4.size();
+
+lawsFile.println(
+    lawU2 + ";" + M + ";" + b1 + ";" + c1 + ";"
+    + cyclesLimit + ";" + completed + ";" + inNetwork + ";"
+    + duration + ";" + x + ";"
+    + nServiceU2 + ";" + meanServiceU2 + ";" + cvServiceU2 + ";"
+    + u1 + ";" + u2 + ";" + u3 + ";" + u4 + ";"
+    + lq1 + ";" + lq2 + ";" + lq3 + ";" + lq4 + ";"
+    + waitPerCycle + ";" + stayPerCycle
+);
+lawsFile.close();]]></Body>
+				</Function>
 			</Functions>
+			<AnalysisData>
+    			<Statistics>
+					<Id>1797883399055</Id>
+					<Name><![CDATA[serviceU2Stats]]></Name>
+					<X>760</X><Y>135</Y>
+					<Label><X>-58</X><Y>-25</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<AutoUpdate>false</AutoUpdate>
+					<RecurrenceProperties>
+						<Id>1797883399053</Id>
+						<OccurrenceAtTime>true</OccurrenceAtTime>
+						<OccurrenceDate>1797926400000</OccurrenceDate>
+						<OccurrenceTime Class="CodeUnitValue">
+							<Code><![CDATA[0]]></Code>
+							<Unit Class="TimeUnits"><![CDATA[SECOND]]></Unit>
+						</OccurrenceTime>
+						<RecurrenceCode Class="CodeUnitValue">
+							<Code><![CDATA[1]]></Code>
+							<Unit Class="TimeUnits"><![CDATA[SECOND]]></Unit>
+						</RecurrenceCode>
+					</RecurrenceProperties>
+					<Discrete>true</Discrete>
+					<ValueCode><![CDATA[0]]></ValueCode>
+				</Statistics>
+			</AnalysisData>
 			<Connectivity>
 				<TextFile>
 					<Id>1797859477934</Id>
 					<Name><![CDATA[results_csv]]></Name>
-					<X>-115</X><Y>270</Y>
+					<X>-140</X><Y>-25</Y>
 					<Label><X>-37</X><Y>-22</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -686,6 +905,42 @@ results_csv.close();
 					<ResourceReference>
 						<PackageName><![CDATA[uir3_2_closed]]></PackageName>
 						<ClassName><![CDATA[results.csv]]></ClassName>
+					</ResourceReference>
+					<FileMode>WRITE_APPEND</FileMode>
+					<CharsetName>UTF-8</CharsetName>
+					<Separators></Separators>
+				</TextFile>
+				<TextFile>
+					<Id>1797881983853</Id>
+					<Name><![CDATA[bottleneckFile]]></Name>
+					<X>-235</X><Y>25</Y>
+					<Label><X>-56</X><Y>-22</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<FileType>FILE</FileType>
+					<Url><![CDATA[]]></Url>
+					<ResourceReference>
+						<PackageName><![CDATA[uir3_2_closed]]></PackageName>
+						<ClassName><![CDATA[results_3_2.csv]]></ClassName>
+					</ResourceReference>
+					<FileMode>WRITE_APPEND</FileMode>
+					<CharsetName>UTF-8</CharsetName>
+					<Separators></Separators>
+				</TextFile>
+				<TextFile>
+					<Id>1797883546845</Id>
+					<Name><![CDATA[lawsFile]]></Name>
+					<X>-335</X><Y>100</Y>
+					<Label><X>-31</X><Y>-24</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<FileType>FILE</FileType>
+					<Url><![CDATA[]]></Url>
+					<ResourceReference>
+						<PackageName><![CDATA[uir3_2_closed]]></PackageName>
+						<ClassName><![CDATA[results_3_4.csv]]></ClassName>
 					</ResourceReference>
 					<FileMode>WRITE_APPEND</FileMode>
 					<CharsetName>UTF-8</CharsetName>
@@ -1001,12 +1256,15 @@ results_csv.close();
 						<Parameter>
 							<Name><![CDATA[delayTime]]></Name>
 							<Value Class="CodeUnitValue">
-								<Code><![CDATA[exponential(1.0 / 5.0)]]></Code>
+								<Code><![CDATA[exponential(1.0 / b1)]]></Code>
 								<Unit Class="TimeUnits"><![CDATA[SECOND]]></Unit>
 							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[capacity]]></Name>
+							<Value Class="CodeValue">
+								<Code><![CDATA[c1]]></Code>
+							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[maximumCapacity]]></Name>
@@ -1333,7 +1591,7 @@ if (cyclesDone == cyclesLimit) {
 						<Parameter>
 							<Name><![CDATA[delayTime]]></Name>
 							<Value Class="CodeUnitValue">
-								<Code><![CDATA[exponential(1.0 / 8.5)]]></Code>
+								<Code><![CDATA[sampleServiceU2()]]></Code>
 								<Unit Class="TimeUnits"><![CDATA[SECOND]]></Unit>
 							</Value>
 						</Parameter>
@@ -1357,6 +1615,9 @@ if (cyclesDone == cyclesLimit) {
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onEnter]]></Name>
+							<Value Class="CodeValue">
+								<Code><![CDATA[serviceU2Stats.add(delayTime);]]></Code>
+							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onAtExit]]></Name>
@@ -1845,7 +2106,7 @@ if (cyclesDone == cyclesLimit) {
 			<MaximumMemory>512</MaximumMemory>
 			<RandomNumberGenerationType>fixedSeed</RandomNumberGenerationType>
 			<CustomGeneratorCode>new Random()</CustomGeneratorCode>
-			<AfterSimulationRunCode><![CDATA[((Main) getEngine().getRoot()).saveResults();]]></AfterSimulationRunCode>
+			<AfterSimulationRunCode><![CDATA[((Main) getEngine().getRoot()).saveLawResults();]]></AfterSimulationRunCode>
 			<SeedValue>1</SeedValue>
 			<SelectionModeForSimultaneousEvents>LIFO</SelectionModeForSimultaneousEvents>
 			<VmArgs><![CDATA[]]></VmArgs>
@@ -1885,6 +2146,15 @@ if (cyclesDone == cyclesLimit) {
 				<Parameter>
 					<ParameterName><![CDATA[cyclesDone]]></ParameterName>
 				</Parameter>
+				<Parameter>
+					<ParameterName><![CDATA[b1]]></ParameterName>
+				</Parameter>
+				<Parameter>
+					<ParameterName><![CDATA[c1]]></ParameterName>
+				</Parameter>
+				<Parameter>
+					<ParameterName><![CDATA[lawU2]]></ParameterName>
+				</Parameter>
 			</Parameters>
 			<PresentationProperties>
 				<EnableZoomAndPanning>true</EnableZoomAndPanning>
@@ -1908,6 +2178,18 @@ if (cyclesDone == cyclesLimit) {
 		<Resource>
 			<Id>1797859355576</Id>
 			<Path><![CDATA[results.csv]]></Path>
+			<ReferencedFromUserCode>false</ReferencedFromUserCode>
+			<Location>FILE_SYSTEM</Location>
+		</Resource>
+		<Resource>
+			<Id>1797881946414</Id>
+			<Path><![CDATA[results_3_2.csv]]></Path>
+			<ReferencedFromUserCode>false</ReferencedFromUserCode>
+			<Location>FILE_SYSTEM</Location>
+		</Resource>
+		<Resource>
+			<Id>1797883523188</Id>
+			<Path><![CDATA[results_3_4.csv]]></Path>
 			<ReferencedFromUserCode>false</ReferencedFromUserCode>
 			<Location>FILE_SYSTEM</Location>
 		</Resource>
