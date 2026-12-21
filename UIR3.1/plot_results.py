@@ -19,8 +19,8 @@ METRICS = [
 ]
 
 
-def read_measurements():
-    with (ROOT / "results.csv").open(encoding="utf-8-sig", newline="") as source:
+def read_measurements(path=ROOT / "results.csv"):
+    with path.open(encoding="utf-8-sig", newline="") as source:
         for line, row in enumerate(csv.DictReader(source, delimiter=";"), start=2):
             d = {key: float(value) for key, value in row.items()}
             n, served, lost = int(d["nArrivals"]), d["served"], d["lost"]
@@ -30,7 +30,7 @@ def read_measurements():
                     isclose(lost / n, d["lossProbability"], abs_tol=1e-8) and
                     isclose(served / duration, d["throughput_per_s"], abs_tol=1e-8) and
                     isclose(busy / (duration * d["servers"]), d["utilization"], abs_tol=1e-8)):
-                raise ValueError(f"Строка {line}: проверьте баланс заявок и показатели")
+                raise ValueError(f"{path.name}, строка {line}: проверьте баланс заявок и показатели")
             yield d
 
 
