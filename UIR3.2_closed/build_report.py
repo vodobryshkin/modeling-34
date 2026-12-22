@@ -7,12 +7,12 @@ from xml.etree import ElementTree
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 from matplotlib.ticker import FuncFormatter
 
 from analyze_service_laws import POPULATIONS, verified_runs
 from compare_networks import SERVICE, SERVERS, VISITS, compare, node_waits, open_exponential, write_pairs
 from plot_bottleneck import read_runs
+from render_flowcharts import render_models
 from plot_throughput import critical_population, read_throughput
 
 ROOT = Path(__file__).resolve().parent
@@ -99,49 +99,6 @@ def open_nodes(rate):
         [fmt(w) for w in [*waits, w_net]],
         [fmt(t) for t in [*stays, t_net]],
     ]
-
-
-def graph_m2(closed=True):
-    fig, ax = plt.subplots(figsize=(7.2, 2.75))
-    fig.subplots_adjust(left=.005, right=.995, top=.985, bottom=.015)
-    ax.set(xlim=(-.04, 10.3), ylim=(-.03, 3.82))
-    ax.axis("off")
-
-    def node(x, y, width, name, params=""):
-        height = .81 if params else .60
-        ax.add_patch(FancyBboxPatch((x-width/2, y-height/2), width, height,
-                                    boxstyle="round,pad=0.035,rounding_size=0.08",
-                                    lw=1.2, ec=COLORS[0], fc="#f3f6f8", zorder=3))
-        ax.text(x, y+(.15 if params else 0), name, ha="center", va="center",
-                fontsize=12, weight="bold", zorder=4)
-        if params:
-            ax.text(x, y-.16, params, ha="center", va="center", fontsize=10, zorder=4)
-
-    def route(points, label, label_at):
-        for a, b in zip(points[:-2], points[1:-1]):
-            ax.plot([a[0], b[0]], [a[1], b[1]], color=COLORS[0], lw=1.35)
-        ax.add_patch(FancyArrowPatch(*points[-2:], arrowstyle="-|>", shrinkA=0, shrinkB=0,
-                                     mutation_scale=13, color=COLORS[0], lw=1.35))
-        ax.text(*label_at, label, ha="center", va="center", fontsize=10,
-                bbox=dict(edgecolor="none", facecolor="white", pad=1))
-
-    node(.62, 2.0, 1.05, "«0»" if closed else "Вход")
-    node(2.85, 2.0, 1.95, "У1", "1 / 5 / 2")
-    node(6.0, 2.95, 2.1, "У2", "1 / 8,5 / 0,5")
-    node(6.0, 1.22, 2.1, "У3", "1 / 5 / 0,5")
-    node(9.12, 2.0, 1.95, "У4", "4 / 15 / 1")
-    route([(1.18, 2.0), (1.83, 2.0)], "1" if closed else "λ", (1.51, 1.81))
-    if closed:
-        route([(2.85, 2.46), (2.85, 3.53), (.62, 3.53), (.62, 2.36)], "0,50", (1.65, 3.54))
-    else:
-        node(.68, 3.37, 1.27, "Выход")
-        route([(2.85, 2.46), (2.85, 3.37), (1.38, 3.37)], "0,50", (2.15, 3.58))
-    route([(3.85, 2.18), (4.90, 2.93)], "0,25", (4.20, 2.74))
-    route([(3.85, 1.82), (4.90, 1.23)], "0,25", (4.19, 1.33))
-    route([(7.09, 2.95), (8.10, 2.18)], "1", (7.70, 2.79))
-    route([(7.09, 1.22), (8.10, 1.82)], "1", (7.70, 1.39))
-    route([(9.12, 1.55), (9.12, .31), (2.85, .31), (2.85, 1.55)], "1", (5.99, .31))
-    save(fig, "network" if closed else "network_open")
 
 
 def save(fig, name):
@@ -264,8 +221,7 @@ def main():
     (REPORT / "tables.json").write_text(json.dumps(data, ensure_ascii=False, indent=2)+"\n",
                                         encoding="utf-8")
     capacity = min(c / (v * b) for c, v, b in zip(SERVERS, VISITS, SERVICE))
-    graph_m2()
-    graph_m2(closed=False)
+    render_models()
     throughput(series, critical, capacity)
     bottleneck(cases)
     service_laws(runs, [(X, "Производительность, циклов/с"), (W, "Ожидание за цикл, с"),

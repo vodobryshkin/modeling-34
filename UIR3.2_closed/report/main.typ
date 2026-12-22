@@ -8,7 +8,7 @@
 #include "title.typ"
 #pagebreak()
 
-#set page(numbering: "1")
+#set page(numbering: "1", footer: none)
 
 // Русский язык документа
 #set text(lang: "ru")

@@ -1,7 +1,7 @@
 #set page(
   paper: "a4",
   margin: (x: 1.8cm, y: 1.5cm),
-  footer: [Санкт-Петербург, 2026]
+  footer: align(center)[Санкт-Петербург, 2026]
 )
 #set align(
   center

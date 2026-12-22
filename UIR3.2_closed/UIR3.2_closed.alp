@@ -268,12 +268,8 @@
 				<Variable Class="Parameter">
 					<Id>1797885100000</Id>
 					<Name><![CDATA[collectTimes]]></Name>
-					<X>410</X>
-					<Y>30</Y>
-					<Label>
-						<X>-10</X>
-						<Y>15</Y>
-					</Label>
+					<X>410</X><Y>30</Y>
+					<Label><X>-10</X><Y>15</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>false</PresentationFlag>
 					<ShowLabel>false</ShowLabel>
@@ -291,17 +287,13 @@
 							<MaxSliderValue><![CDATA[100]]></MaxSliderValue>
 							<DelimeterType>NO_DELIMETER</DelimeterType>
 						</ParameterEditor>
-					</Properties>
+					</Properties>                 
 				</Variable>
 				<Variable Class="Parameter">
 					<Id>1797885100002</Id>
 					<Name><![CDATA[timings]]></Name>
-					<X>410</X>
-					<Y>65</Y>
-					<Label>
-						<X>-10</X>
-						<Y>15</Y>
-					</Label>
+					<X>410</X><Y>65</Y>
+					<Label><X>-10</X><Y>15</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>false</PresentationFlag>
 					<ShowLabel>false</ShowLabel>
@@ -319,17 +311,13 @@
 							<MaxSliderValue><![CDATA[100]]></MaxSliderValue>
 							<DelimeterType>NO_DELIMETER</DelimeterType>
 						</ParameterEditor>
-					</Properties>
+					</Properties>                 
 				</Variable>
 				<Variable Class="Parameter">
 					<Id>1797885100004</Id>
 					<Name><![CDATA[timingWriter]]></Name>
-					<X>410</X>
-					<Y>100</Y>
-					<Label>
-						<X>-10</X>
-						<Y>15</Y>
-					</Label>
+					<X>410</X><Y>100</Y>
+					<Label><X>-10</X><Y>15</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>false</PresentationFlag>
 					<ShowLabel>false</ShowLabel>
@@ -347,7 +335,7 @@
 							<MaxSliderValue><![CDATA[100]]></MaxSliderValue>
 							<DelimeterType>NO_DELIMETER</DelimeterType>
 						</ParameterEditor>
-					</Properties>
+					</Properties>                 
 				</Variable>
 			</Variables>
 			<Connectors>
@@ -952,17 +940,12 @@ lawsFile.close();]]></Body>
 					<ReturnType><![CDATA[double]]></ReturnType>
 					<Id>1797885100100</Id>
 					<Name><![CDATA[startQueueTiming]]></Name>
-					<X>65</X>
-					<Y>390</Y>
-					<Label>
-						<X>-56</X>
-						<Y>-21</Y>
-					</Label>
+					<X>65</X><Y>390</Y>
+					<Label><X>-56</X><Y>-21</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>false</PresentationFlag>
 					<ShowLabel>false</ShowLabel>
 					<Parameter>
-						<Id>1797885100200</Id>
 						<Name><![CDATA[agent]]></Name>
 						<Type><![CDATA[Agent]]></Type>
 					</Parameter>
@@ -975,17 +958,12 @@ clock[2] = time();]]></Body>
 					<ReturnType><![CDATA[double]]></ReturnType>
 					<Id>1797885100101</Id>
 					<Name><![CDATA[startServiceTiming]]></Name>
-					<X>170</X>
-					<Y>390</Y>
-					<Label>
-						<X>-56</X>
-						<Y>-21</Y>
-					</Label>
+					<X>170</X><Y>390</Y>
+					<Label><X>-56</X><Y>-21</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>false</PresentationFlag>
 					<ShowLabel>false</ShowLabel>
 					<Parameter>
-						<Id>1797885100204</Id>
 						<Name><![CDATA[agent]]></Name>
 						<Type><![CDATA[Agent]]></Type>
 					</Parameter>
@@ -998,22 +976,16 @@ clock[1] += clock[3] - clock[2];]]></Body>
 					<ReturnType><![CDATA[double]]></ReturnType>
 					<Id>1797885100102</Id>
 					<Name><![CDATA[finishVisitTiming]]></Name>
-					<X>275</X>
-					<Y>390</Y>
-					<Label>
-						<X>-56</X>
-						<Y>-21</Y>
-					</Label>
+					<X>275</X><Y>390</Y>
+					<Label><X>-56</X><Y>-21</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>false</PresentationFlag>
 					<ShowLabel>false</ShowLabel>
 					<Parameter>
-						<Id>1797885100208</Id>
 						<Name><![CDATA[agent]]></Name>
 						<Type><![CDATA[Agent]]></Type>
 					</Parameter>
 					<Parameter>
-						<Id>1797885100209</Id>
 						<Name><![CDATA[node]]></Name>
 						<Type><![CDATA[int]]></Type>
 					</Parameter>
@@ -1028,17 +1000,12 @@ if (start >= 0 && clock[2] >= start) {
 					<ReturnType><![CDATA[double]]></ReturnType>
 					<Id>1797885100103</Id>
 					<Name><![CDATA[finishNetworkTiming]]></Name>
-					<X>380</X>
-					<Y>390</Y>
-					<Label>
-						<X>-56</X>
-						<Y>-21</Y>
-					</Label>
+					<X>380</X><Y>390</Y>
+					<Label><X>-56</X><Y>-21</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>false</PresentationFlag>
 					<ShowLabel>false</ShowLabel>
 					<Parameter>
-						<Id>1797885100212</Id>
 						<Name><![CDATA[agent]]></Name>
 						<Type><![CDATA[Agent]]></Type>
 					</Parameter>
@@ -1053,27 +1020,20 @@ if (start >= 0 && clock[0] >= start) {
 					<ReturnType><![CDATA[double]]></ReturnType>
 					<Id>1797885100104</Id>
 					<Name><![CDATA[writeTiming]]></Name>
-					<X>485</X>
-					<Y>390</Y>
-					<Label>
-						<X>-56</X>
-						<Y>-21</Y>
-					</Label>
+					<X>485</X><Y>390</Y>
+					<Label><X>-56</X><Y>-21</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>false</PresentationFlag>
 					<ShowLabel>false</ShowLabel>
 					<Parameter>
-						<Id>1797885100216</Id>
 						<Name><![CDATA[scope]]></Name>
 						<Type><![CDATA[int]]></Type>
 					</Parameter>
 					<Parameter>
-						<Id>1797885100217</Id>
 						<Name><![CDATA[wait]]></Name>
 						<Type><![CDATA[double]]></Type>
 					</Parameter>
 					<Parameter>
-						<Id>1797885100218</Id>
 						<Name><![CDATA[stay]]></Name>
 						<Type><![CDATA[double]]></Type>
 					</Parameter>
@@ -1094,12 +1054,8 @@ timingWriter.println(scope + ";" + Math.round(1000 * wait) + ";" + Math.round(10
 					<ReturnType><![CDATA[double]]></ReturnType>
 					<Id>1797885100105</Id>
 					<Name><![CDATA[closeTimings]]></Name>
-					<X>590</X>
-					<Y>390</Y>
-					<Label>
-						<X>-56</X>
-						<Y>-21</Y>
-					</Label>
+					<X>590</X><Y>390</Y>
+					<Label><X>-56</X><Y>-21</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>false</PresentationFlag>
 					<ShowLabel>false</ShowLabel>
@@ -1112,12 +1068,8 @@ if (timingWriter.checkError()) throw new IllegalStateException("Ошибка з�
 					<ReturnType><![CDATA[double]]></ReturnType>
 					<Id>1797885100106</Id>
 					<Name><![CDATA[saveClosedTimings]]></Name>
-					<X>695</X>
-					<Y>390</Y>
-					<Label>
-						<X>-56</X>
-						<Y>-21</Y>
-					</Label>
+					<X>695</X><Y>390</Y>
+					<Label><X>-56</X><Y>-21</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>false</PresentationFlag>
 					<ShowLabel>false</ShowLabel>
@@ -2476,6 +2428,15 @@ serviceU2Stats.add(delayTime);]]></Code>
 				<Parameter>
 					<ParameterName><![CDATA[lawU2]]></ParameterName>
 				</Parameter>
+				<Parameter>
+					<ParameterName><![CDATA[collectTimes]]></ParameterName>
+				</Parameter>
+				<Parameter>
+					<ParameterName><![CDATA[timings]]></ParameterName>
+				</Parameter>
+				<Parameter>
+					<ParameterName><![CDATA[timingWriter]]></ParameterName>
+				</Parameter>
 			</Parameters>
 			<PresentationProperties>
 				<EnableZoomAndPanning>true</EnableZoomAndPanning>
@@ -2493,88 +2454,141 @@ serviceU2Stats.add(delayTime);]]></Code>
 				<FinalTime><![CDATA[100.0]]></FinalTime>
 			</ModelTimeProperties>
 			<BypassInitialScreen>true</BypassInitialScreen>
-		</SimulationExperiment>	
+		</SimulationExperiment>
+		<!--   =========  Parameter Variation Experiment   ========  -->
 		<ParamVariationExperiment ActiveObjectClassId="1797856015799">
 			<Id>1797885100320</Id>
-			<Name>DistributionStudy</Name>
+			<Name><![CDATA[DistributionStudy]]></Name>
+			<InitialSetupCode><![CDATA[run();]]></InitialSetupCode>
 			<MaximumMemory>512</MaximumMemory>
 			<RandomNumberGenerationType>fixedSeed</RandomNumberGenerationType>
 			<CustomGeneratorCode>new Random()</CustomGeneratorCode>
-			<SeedValue>1</SeedValue>
-			<SelectionModeForSimultaneousEvents>LIFO</SelectionModeForSimultaneousEvents>
-			<LoadRootFromSnapshot>false</LoadRootFromSnapshot>
-			<InitialSetupCode>run();</InitialSetupCode>
 			<AfterSimulationRunCode><![CDATA[Main measuredModel = (Main) getEngine().getRoot();
 measuredModel.closeTimings();
 measuredModel.saveClosedTimings();]]></AfterSimulationRunCode>
-			<Presentation/>
+			<SeedValue>1</SeedValue>
+			<SelectionModeForSimultaneousEvents>LIFO</SelectionModeForSimultaneousEvents>
+			<VmArgs><![CDATA[]]></VmArgs>
+			<LoadRootFromSnapshot>false</LoadRootFromSnapshot>
+
+
 			<AllowParallelEvaluations>false</AllowParallelEvaluations>
 			<UseFreeformParameters>true</UseFreeformParameters>
 			<NumberOfRuns>3</NumberOfRuns>
-			<FreeformParamValue>
+			<FreeformParamValue>	
 				<Id>1797856147699</Id>
 				<Expression Class="CodeValue">
 					<Code><![CDATA[5]]></Code>
 				</Expression>
 			</FreeformParamValue>
-			<FreeformParamValue>
+			<FreeformParamValue>	
 				<Id>1797859242020</Id>
 				<Expression Class="CodeValue">
 					<Code><![CDATA[5000]]></Code>
 				</Expression>
 			</FreeformParamValue>
-			<FreeformParamValue>
+			<FreeformParamValue>	
 				<Id>1797859267574</Id>
 				<Expression Class="CodeValue">
 					<Code><![CDATA[0]]></Code>
 				</Expression>
 			</FreeformParamValue>
-			<FreeformParamValue>
+			<FreeformParamValue>	
 				<Id>1797881743723</Id>
 				<Expression Class="CodeValue">
 					<Code><![CDATA[5.0]]></Code>
 				</Expression>
 			</FreeformParamValue>
-			<FreeformParamValue>
+			<FreeformParamValue>	
 				<Id>1797881787323</Id>
 				<Expression Class="CodeValue">
 					<Code><![CDATA[1]]></Code>
 				</Expression>
 			</FreeformParamValue>
-			<FreeformParamValue>
+			<FreeformParamValue>	
 				<Id>1797883242378</Id>
 				<Expression Class="CodeValue">
 					<Code><![CDATA[index]]></Code>
 				</Expression>
 			</FreeformParamValue>
-			<FreeformParamValue>
+			<FreeformParamValue>	
 				<Id>1797885100000</Id>
 				<Expression Class="CodeValue">
 					<Code><![CDATA[true]]></Code>
 				</Expression>
 			</FreeformParamValue>
-			<FreeformParamValue>
+			<FreeformParamValue>	
 				<Id>1797885100002</Id>
 				<Expression Class="CodeValue">
 					<Code><![CDATA[new java.util.IdentityHashMap<Agent, double[]>()]]></Code>
 				</Expression>
 			</FreeformParamValue>
-			<FreeformParamValue>
+			<FreeformParamValue>	
 				<Id>1797885100004</Id>
 				<Expression Class="CodeValue">
 					<Code><![CDATA[null]]></Code>
 				</Expression>
 			</FreeformParamValue>
+			<RangeVariationParamValue>	
+				<Id>1797856147699</Id>
+				<Type>FIXED</Type>
+			</RangeVariationParamValue>
+			<RangeVariationParamValue>	
+				<Id>1797859242020</Id>
+				<Type>FIXED</Type>
+			</RangeVariationParamValue>
+			<RangeVariationParamValue>	
+				<Id>1797859267574</Id>
+				<Type>FIXED</Type>
+			</RangeVariationParamValue>
+			<RangeVariationParamValue>	
+				<Id>1797881743723</Id>
+				<Type>FIXED</Type>
+			</RangeVariationParamValue>
+			<RangeVariationParamValue>	
+				<Id>1797881787323</Id>
+				<Type>FIXED</Type>
+			</RangeVariationParamValue>
+			<RangeVariationParamValue>	
+				<Id>1797883242378</Id>
+				<Type>FIXED</Type>
+			</RangeVariationParamValue>
+			<RangeVariationParamValue>	
+				<Id>1797885100000</Id>
+				<Type>FIXED</Type>
+			</RangeVariationParamValue>
+			<RangeVariationParamValue>	
+				<Id>1797885100002</Id>
+				<Type>FIXED</Type>
+			</RangeVariationParamValue>
+			<RangeVariationParamValue>	
+				<Id>1797885100004</Id>
+				<Type>FIXED</Type>
+			</RangeVariationParamValue>
 			<ModelTimeProperties>
-				<StopOption>Stop at specified time</StopOption>
-				<InitialDate>1797811200000</InitialDate>
-				<InitialTime>0.0</InitialTime>
-				<FinalTime>200000.0</FinalTime>
+				<StopOption><![CDATA[Stop at specified time]]></StopOption>
+				<InitialDate><![CDATA[1797811200000]]></InitialDate>	
+				<InitialTime><![CDATA[0.0]]></InitialTime>	
+				<FinalDate><![CDATA[1800576000000]]></FinalDate>	
+				<FinalTime><![CDATA[200000.0]]></FinalTime>	
 			</ModelTimeProperties>
+			<PresentationProperties>
+				<EnableZoomAndPanning>true</EnableZoomAndPanning>
+				<Title><![CDATA[]]></Title>
+				<EnableDeveloperPanel>true</EnableDeveloperPanel>
+				<ShowDeveloperPanelOnStart>false</ShowDeveloperPanelOnStart>
+			</PresentationProperties>
 			<ReplicationsProperties>
 				<UseReplication>false</UseReplication>
+				<FixedReplicationsNumber>false</FixedReplicationsNumber>
+				<ReplicationPerIteration>10</ReplicationPerIteration>
+				<MinimumReplication>2</MinimumReplication>
+				<MaximumReplication>10</MaximumReplication>
+				<ConfidenceLevel>LEVEL_80</ConfidenceLevel>
+				<ErrorPercent>0.5</ErrorPercent>
+				<ExpressionForConfidenceComputation><![CDATA[0]]></ExpressionForConfidenceComputation>
 			</ReplicationsProperties>
-		</ParamVariationExperiment>
+		</ParamVariationExperiment>	
 	</Experiments>
 	<ModelResources>
 		<Resource>
