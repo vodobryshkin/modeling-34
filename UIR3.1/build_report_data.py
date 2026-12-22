@@ -88,6 +88,54 @@ def control_tables(runs):
     return tables, fmt(max(map(abs, deltas)), 2)
 
 
+def variability_comparison():
+    rows = []
+    for rho in (0.50, 0.95):
+        mean_service = 20 * rho
+        exponential = mean_service * rho / (1 - rho)
+        # Корень E3/M/1 строго меньше корня M/M/1, равного ρ.
+        left, right = 0.0, rho
+        for _ in range(60):
+            root = (left + right) / 2
+            if (1 + (1 - root) / (3 * rho)) ** -3 > root:
+                left = root
+            else:
+                right = root
+        root = (left + right) / 2
+        erlang_arrivals = mean_service * root / (1 - root)
+        erlang_service = exponential * (1 + 1 / 3) / 2
+        rows.append([fmt(rho, 2), fmt(exponential, 2), fmt(erlang_arrivals, 2),
+                     fmt(erlang_service, 2), fmt(100 * (1 - erlang_arrivals / exponential), 1),
+                     fmt(100 * (1 - erlang_service / exponential), 1)])
+    return rows
+
+
+def structure_comparison(capacity_runs):
+    queue_change, server_rows = [], []
+    waiting_places = 2
+    mean_service = 20
+    for rho, runs in capacity_runs.items():
+        before, after = runs[waiting_places], runs[20]
+        queue_change.append(dict(
+            rho=fmt(rho, 2), loss_pp=fmt(100 * (before["lossProbability"] - after["lossProbability"]), 2),
+            wait_pct=fmt(100 * (after["waitMean_s"] / before["waitMean_s"] - 1), 0),
+            stay_pct=fmt(100 * (after["stayMean_s"] / before["stayMean_s"] - 1), 0)))
+
+        for servers in (1, 2, 3):
+            offered = servers * rho
+            weights = [1.0]
+            for n in range(1, servers + waiting_places + 1):
+                weights.append(weights[-1] * offered / min(n, servers))
+            total = sum(weights)
+            loss = weights[-1] / total
+            mean_queue = sum(i * p for i, p in enumerate(weights[servers:])) / total
+            admitted_rate = (offered / mean_service) * (1 - loss)
+            wait = mean_queue / admitted_rate
+            server_rows.append([fmt(rho, 2), str(servers), fmt(100 * loss, 2),
+                                fmt(wait, 2), fmt(wait + mean_service, 2)])
+    return dict(queue=queue_change, servers=server_rows)
+
+
 def cdf_distance(sample, cdf):
     """Максимальное отклонение от эмпирической функции с обеих сторон скачков."""
     counts = np.arange(1, sample.size + 1)
@@ -330,7 +378,8 @@ def main():
                 loss_spreads=loss_spreads, trace_waits=trace_waits,
                 border=border, baseline=baseline_tables(), controls=controls,
                 control_deviation=control_deviation, distributions=distribution_data,
-                trace=trace_stats, queue_capacity=capacity_table(capacity_runs))
+                trace=trace_stats, queue_capacity=capacity_table(capacity_runs),
+                variability=variability_comparison(), structure=structure_comparison(capacity_runs))
     (REPORT / "tables.json").write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n",
                                         encoding="utf-8")
     figures = REPORT / "figures"
