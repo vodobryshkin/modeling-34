@@ -265,6 +265,90 @@
 						</ParameterEditor>
 					</Properties>                 
 				</Variable>
+				<Variable Class="Parameter">
+					<Id>1797885100000</Id>
+					<Name><![CDATA[collectTimes]]></Name>
+					<X>410</X>
+					<Y>30</Y>
+					<Label>
+						<X>-10</X>
+						<Y>15</Y>
+					</Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>false</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Properties SaveInSnapshot="true" ModificatorType="STATIC">
+						<Type><![CDATA[boolean]]></Type>
+						<UnitType><![CDATA[NONE]]></UnitType>
+						<SdArray>false</SdArray>
+						<DefaultValue Class="CodeValue">
+							<Code><![CDATA[false]]></Code>
+						</DefaultValue>
+						<ParameterEditor>
+							<Id>1797885100001</Id>
+							<EditorContolType>TEXT_BOX</EditorContolType>
+							<MinSliderValue><![CDATA[0]]></MinSliderValue>
+							<MaxSliderValue><![CDATA[100]]></MaxSliderValue>
+							<DelimeterType>NO_DELIMETER</DelimeterType>
+						</ParameterEditor>
+					</Properties>
+				</Variable>
+				<Variable Class="Parameter">
+					<Id>1797885100002</Id>
+					<Name><![CDATA[timings]]></Name>
+					<X>410</X>
+					<Y>65</Y>
+					<Label>
+						<X>-10</X>
+						<Y>15</Y>
+					</Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>false</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Properties SaveInSnapshot="true" ModificatorType="STATIC">
+						<Type><![CDATA[java.util.IdentityHashMap<Agent, double[]>]]></Type>
+						<UnitType><![CDATA[NONE]]></UnitType>
+						<SdArray>false</SdArray>
+						<DefaultValue Class="CodeValue">
+							<Code><![CDATA[new java.util.IdentityHashMap<Agent, double[]>()]]></Code>
+						</DefaultValue>
+						<ParameterEditor>
+							<Id>1797885100003</Id>
+							<EditorContolType>TEXT_BOX</EditorContolType>
+							<MinSliderValue><![CDATA[0]]></MinSliderValue>
+							<MaxSliderValue><![CDATA[100]]></MaxSliderValue>
+							<DelimeterType>NO_DELIMETER</DelimeterType>
+						</ParameterEditor>
+					</Properties>
+				</Variable>
+				<Variable Class="Parameter">
+					<Id>1797885100004</Id>
+					<Name><![CDATA[timingWriter]]></Name>
+					<X>410</X>
+					<Y>100</Y>
+					<Label>
+						<X>-10</X>
+						<Y>15</Y>
+					</Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>false</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Properties SaveInSnapshot="true" ModificatorType="STATIC">
+						<Type><![CDATA[java.io.PrintWriter]]></Type>
+						<UnitType><![CDATA[NONE]]></UnitType>
+						<SdArray>false</SdArray>
+						<DefaultValue Class="CodeValue">
+							<Code><![CDATA[null]]></Code>
+						</DefaultValue>
+						<ParameterEditor>
+							<Id>1797885100005</Id>
+							<EditorContolType>TEXT_BOX</EditorContolType>
+							<MinSliderValue><![CDATA[0]]></MinSliderValue>
+							<MaxSliderValue><![CDATA[100]]></MaxSliderValue>
+							<DelimeterType>NO_DELIMETER</DelimeterType>
+						</ParameterEditor>
+					</Properties>
+				</Variable>
 			</Variables>
 			<Connectors>
 				<Connector>
@@ -863,6 +947,208 @@ lawsFile.println(
 );
 lawsFile.close();]]></Body>
 				</Function>
+				<Function AccessType="default" StaticFunction="false">
+					<ReturnModificator>VOID</ReturnModificator>
+					<ReturnType><![CDATA[double]]></ReturnType>
+					<Id>1797885100100</Id>
+					<Name><![CDATA[startQueueTiming]]></Name>
+					<X>65</X>
+					<Y>390</Y>
+					<Label>
+						<X>-56</X>
+						<Y>-21</Y>
+					</Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>false</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Parameter>
+						<Id>1797885100200</Id>
+						<Name><![CDATA[agent]]></Name>
+						<Type><![CDATA[Agent]]></Type>
+					</Parameter>
+					<Body><![CDATA[// Часы заявки: начало цикла, накопленное ожидание, вход в очередь, начало обслуживания.
+double[] clock = timings.computeIfAbsent(agent, ignored -> new double[] {time(), 0, 0, 0});
+clock[2] = time();]]></Body>
+				</Function>
+				<Function AccessType="default" StaticFunction="false">
+					<ReturnModificator>VOID</ReturnModificator>
+					<ReturnType><![CDATA[double]]></ReturnType>
+					<Id>1797885100101</Id>
+					<Name><![CDATA[startServiceTiming]]></Name>
+					<X>170</X>
+					<Y>390</Y>
+					<Label>
+						<X>-56</X>
+						<Y>-21</Y>
+					</Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>false</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Parameter>
+						<Id>1797885100204</Id>
+						<Name><![CDATA[agent]]></Name>
+						<Type><![CDATA[Agent]]></Type>
+					</Parameter>
+					<Body><![CDATA[double[] clock = timings.get(agent);
+clock[3] = time();
+clock[1] += clock[3] - clock[2];]]></Body>
+				</Function>
+				<Function AccessType="default" StaticFunction="false">
+					<ReturnModificator>VOID</ReturnModificator>
+					<ReturnType><![CDATA[double]]></ReturnType>
+					<Id>1797885100102</Id>
+					<Name><![CDATA[finishVisitTiming]]></Name>
+					<X>275</X>
+					<Y>390</Y>
+					<Label>
+						<X>-56</X>
+						<Y>-21</Y>
+					</Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>false</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Parameter>
+						<Id>1797885100208</Id>
+						<Name><![CDATA[agent]]></Name>
+						<Type><![CDATA[Agent]]></Type>
+					</Parameter>
+					<Parameter>
+						<Id>1797885100209</Id>
+						<Name><![CDATA[node]]></Name>
+						<Type><![CDATA[int]]></Type>
+					</Parameter>
+					<Body><![CDATA[double[] clock = timings.get(agent);
+double start = 0.0;
+if (start >= 0 && clock[2] >= start) {
+    writeTiming(node, clock[3] - clock[2], time() - clock[2]);
+}]]></Body>
+				</Function>
+				<Function AccessType="default" StaticFunction="false">
+					<ReturnModificator>VOID</ReturnModificator>
+					<ReturnType><![CDATA[double]]></ReturnType>
+					<Id>1797885100103</Id>
+					<Name><![CDATA[finishNetworkTiming]]></Name>
+					<X>380</X>
+					<Y>390</Y>
+					<Label>
+						<X>-56</X>
+						<Y>-21</Y>
+					</Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>false</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Parameter>
+						<Id>1797885100212</Id>
+						<Name><![CDATA[agent]]></Name>
+						<Type><![CDATA[Agent]]></Type>
+					</Parameter>
+					<Body><![CDATA[double[] clock = timings.remove(agent);
+double start = 0.0;
+if (start >= 0 && clock[0] >= start) {
+    writeTiming(0, clock[1], time() - clock[0]);
+}]]></Body>
+				</Function>
+				<Function AccessType="default" StaticFunction="false">
+					<ReturnModificator>VOID</ReturnModificator>
+					<ReturnType><![CDATA[double]]></ReturnType>
+					<Id>1797885100104</Id>
+					<Name><![CDATA[writeTiming]]></Name>
+					<X>485</X>
+					<Y>390</Y>
+					<Label>
+						<X>-56</X>
+						<Y>-21</Y>
+					</Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>false</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Parameter>
+						<Id>1797885100216</Id>
+						<Name><![CDATA[scope]]></Name>
+						<Type><![CDATA[int]]></Type>
+					</Parameter>
+					<Parameter>
+						<Id>1797885100217</Id>
+						<Name><![CDATA[wait]]></Name>
+						<Type><![CDATA[double]]></Type>
+					</Parameter>
+					<Parameter>
+						<Id>1797885100218</Id>
+						<Name><![CDATA[stay]]></Name>
+						<Type><![CDATA[double]]></Type>
+					</Parameter>
+					<Body><![CDATA[if (timingWriter == null) {
+    try {
+        java.io.OutputStream file = new java.io.FileOutputStream("times_closed_" + lawU2 + ".csv.gz");
+        timingWriter = new java.io.PrintWriter(new java.io.BufferedWriter(new java.io.OutputStreamWriter(
+            new java.util.zip.GZIPOutputStream(file), java.nio.charset.StandardCharsets.UTF_8)));
+        timingWriter.println("scope;wait_ms;stay_ms");
+    } catch (java.io.IOException error) {
+        throw new java.io.UncheckedIOException(error);
+    }
+}
+timingWriter.println(scope + ";" + Math.round(1000 * wait) + ";" + Math.round(1000 * stay));]]></Body>
+				</Function>
+				<Function AccessType="default" StaticFunction="false">
+					<ReturnModificator>VOID</ReturnModificator>
+					<ReturnType><![CDATA[double]]></ReturnType>
+					<Id>1797885100105</Id>
+					<Name><![CDATA[closeTimings]]></Name>
+					<X>590</X>
+					<Y>390</Y>
+					<Label>
+						<X>-56</X>
+						<Y>-21</Y>
+					</Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>false</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Body><![CDATA[if (timingWriter == null) throw new IllegalStateException("Нет индивидуальных измерений");
+timingWriter.close();
+if (timingWriter.checkError()) throw new IllegalStateException("Ошибка записи индивидуальных измерений");]]></Body>
+				</Function>
+				<Function AccessType="default" StaticFunction="false">
+					<ReturnModificator>VOID</ReturnModificator>
+					<ReturnType><![CDATA[double]]></ReturnType>
+					<Id>1797885100106</Id>
+					<Name><![CDATA[saveClosedTimings]]></Name>
+					<X>695</X>
+					<Y>390</Y>
+					<Label>
+						<X>-56</X>
+						<Y>-21</Y>
+					</Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>false</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Body><![CDATA[if (cyclesDone != cyclesLimit) throw new IllegalStateException("Прогон остановлен до лимита циклов");
+double t = time();
+java.nio.file.Path file = java.nio.file.Paths.get("results_3_5_closed.csv");
+try {
+    boolean header = !java.nio.file.Files.exists(file) || java.nio.file.Files.size(file) == 0;
+    try (java.io.BufferedWriter writer = java.nio.file.Files.newBufferedWriter(
+            file, java.nio.charset.StandardCharsets.UTF_8,
+            java.nio.file.StandardOpenOption.CREATE, java.nio.file.StandardOpenOption.APPEND)) {
+        if (header) {
+            writer.write("lawU2;M;completed;duration_s;throughput_per_s;u1;u2;u3;u4;"
+                + "Lq1;Lq2;Lq3;Lq4;cvBusy1;cvBusy2;cvBusy3;cvBusy4");
+            writer.newLine();
+        }
+        writer.write(lawU2 + ";" + M + ";" + cyclesDone + ";" + t + ";" + cyclesDone / t + ";"
+            + d1.statsUtilization.mean(t) + ";" + d2.statsUtilization.mean(t) + ";"
+            + d3.statsUtilization.mean(t) + ";" + d4.statsUtilization.mean(t) + ";"
+            + q1.statsSize.mean(t) + ";" + q2.statsSize.mean(t) + ";"
+            + q3.statsSize.mean(t) + ";" + q4.statsSize.mean(t) + ";"
+            + d1.statsUtilization.deviation(t) / d1.statsUtilization.mean(t) + ";"
+            + d2.statsUtilization.deviation(t) / d2.statsUtilization.mean(t) + ";"
+            + d3.statsUtilization.deviation(t) / d3.statsUtilization.mean(t) + ";"
+            + d4.statsUtilization.deviation(t) / d4.statsUtilization.mean(t));
+        writer.newLine();
+    }
+} catch (java.io.IOException error) {
+    throw new java.io.UncheckedIOException(error);
+}]]></Body>
+				</Function>
 			</Functions>
 			<AnalysisData>
     			<Statistics>
@@ -1188,6 +1474,9 @@ lawsFile.close();]]></Body>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onEnter]]></Name>
+							<Value Class="CodeValue">
+								<Code><![CDATA[if (collectTimes) startQueueTiming(agent);]]></Code>
+							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onAtExit]]></Name>
@@ -1283,9 +1572,15 @@ lawsFile.close();]]></Body>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onEnter]]></Name>
+							<Value Class="CodeValue">
+								<Code><![CDATA[if (collectTimes) startServiceTiming(agent);]]></Code>
+							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onAtExit]]></Name>
+							<Value Class="CodeValue">
+								<Code><![CDATA[if (collectTimes) finishVisitTiming(agent, 1);]]></Code>
+							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onExit]]></Name>
@@ -1360,7 +1655,8 @@ lawsFile.close();]]></Body>
 						<Parameter>
 							<Name><![CDATA[onExitTrue]]></Name>
 							<Value Class="CodeValue">
-								<Code><![CDATA[cyclesDone++;
+								<Code><![CDATA[if (collectTimes) finishNetworkTiming(agent);
+cyclesDone++;
 if (cyclesDone == cyclesLimit) {
     finishSimulation();
 }]]></Code>
@@ -1523,6 +1819,9 @@ if (cyclesDone == cyclesLimit) {
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onEnter]]></Name>
+							<Value Class="CodeValue">
+								<Code><![CDATA[if (collectTimes) startQueueTiming(agent);]]></Code>
+							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onAtExit]]></Name>
@@ -1616,11 +1915,15 @@ if (cyclesDone == cyclesLimit) {
 						<Parameter>
 							<Name><![CDATA[onEnter]]></Name>
 							<Value Class="CodeValue">
-								<Code><![CDATA[serviceU2Stats.add(delayTime);]]></Code>
+								<Code><![CDATA[if (collectTimes) startServiceTiming(agent);
+serviceU2Stats.add(delayTime);]]></Code>
 							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onAtExit]]></Name>
+							<Value Class="CodeValue">
+								<Code><![CDATA[if (collectTimes) finishVisitTiming(agent, 2);]]></Code>
+							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onExit]]></Name>
@@ -1712,6 +2015,9 @@ if (cyclesDone == cyclesLimit) {
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onEnter]]></Name>
+							<Value Class="CodeValue">
+								<Code><![CDATA[if (collectTimes) startQueueTiming(agent);]]></Code>
+							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onAtExit]]></Name>
@@ -1804,9 +2110,15 @@ if (cyclesDone == cyclesLimit) {
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onEnter]]></Name>
+							<Value Class="CodeValue">
+								<Code><![CDATA[if (collectTimes) startServiceTiming(agent);]]></Code>
+							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onAtExit]]></Name>
+							<Value Class="CodeValue">
+								<Code><![CDATA[if (collectTimes) finishVisitTiming(agent, 3);]]></Code>
+							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onExit]]></Name>
@@ -1898,6 +2210,9 @@ if (cyclesDone == cyclesLimit) {
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onEnter]]></Name>
+							<Value Class="CodeValue">
+								<Code><![CDATA[if (collectTimes) startQueueTiming(agent);]]></Code>
+							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onAtExit]]></Name>
@@ -1993,9 +2308,15 @@ if (cyclesDone == cyclesLimit) {
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onEnter]]></Name>
+							<Value Class="CodeValue">
+								<Code><![CDATA[if (collectTimes) startServiceTiming(agent);]]></Code>
+							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onAtExit]]></Name>
+							<Value Class="CodeValue">
+								<Code><![CDATA[if (collectTimes) finishVisitTiming(agent, 4);]]></Code>
+							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onExit]]></Name>
@@ -2173,6 +2494,87 @@ if (cyclesDone == cyclesLimit) {
 			</ModelTimeProperties>
 			<BypassInitialScreen>true</BypassInitialScreen>
 		</SimulationExperiment>	
+		<ParamVariationExperiment ActiveObjectClassId="1797856015799">
+			<Id>1797885100320</Id>
+			<Name>DistributionStudy</Name>
+			<MaximumMemory>512</MaximumMemory>
+			<RandomNumberGenerationType>fixedSeed</RandomNumberGenerationType>
+			<CustomGeneratorCode>new Random()</CustomGeneratorCode>
+			<SeedValue>1</SeedValue>
+			<SelectionModeForSimultaneousEvents>LIFO</SelectionModeForSimultaneousEvents>
+			<LoadRootFromSnapshot>false</LoadRootFromSnapshot>
+			<InitialSetupCode>run();</InitialSetupCode>
+			<AfterSimulationRunCode><![CDATA[Main measuredModel = (Main) getEngine().getRoot();
+measuredModel.closeTimings();
+measuredModel.saveClosedTimings();]]></AfterSimulationRunCode>
+			<Presentation/>
+			<AllowParallelEvaluations>false</AllowParallelEvaluations>
+			<UseFreeformParameters>true</UseFreeformParameters>
+			<NumberOfRuns>3</NumberOfRuns>
+			<FreeformParamValue>
+				<Id>1797856147699</Id>
+				<Expression Class="CodeValue">
+					<Code><![CDATA[5]]></Code>
+				</Expression>
+			</FreeformParamValue>
+			<FreeformParamValue>
+				<Id>1797859242020</Id>
+				<Expression Class="CodeValue">
+					<Code><![CDATA[5000]]></Code>
+				</Expression>
+			</FreeformParamValue>
+			<FreeformParamValue>
+				<Id>1797859267574</Id>
+				<Expression Class="CodeValue">
+					<Code><![CDATA[0]]></Code>
+				</Expression>
+			</FreeformParamValue>
+			<FreeformParamValue>
+				<Id>1797881743723</Id>
+				<Expression Class="CodeValue">
+					<Code><![CDATA[5.0]]></Code>
+				</Expression>
+			</FreeformParamValue>
+			<FreeformParamValue>
+				<Id>1797881787323</Id>
+				<Expression Class="CodeValue">
+					<Code><![CDATA[1]]></Code>
+				</Expression>
+			</FreeformParamValue>
+			<FreeformParamValue>
+				<Id>1797883242378</Id>
+				<Expression Class="CodeValue">
+					<Code><![CDATA[index]]></Code>
+				</Expression>
+			</FreeformParamValue>
+			<FreeformParamValue>
+				<Id>1797885100000</Id>
+				<Expression Class="CodeValue">
+					<Code><![CDATA[true]]></Code>
+				</Expression>
+			</FreeformParamValue>
+			<FreeformParamValue>
+				<Id>1797885100002</Id>
+				<Expression Class="CodeValue">
+					<Code><![CDATA[new java.util.IdentityHashMap<Agent, double[]>()]]></Code>
+				</Expression>
+			</FreeformParamValue>
+			<FreeformParamValue>
+				<Id>1797885100004</Id>
+				<Expression Class="CodeValue">
+					<Code><![CDATA[null]]></Code>
+				</Expression>
+			</FreeformParamValue>
+			<ModelTimeProperties>
+				<StopOption>Stop at specified time</StopOption>
+				<InitialDate>1797811200000</InitialDate>
+				<InitialTime>0.0</InitialTime>
+				<FinalTime>200000.0</FinalTime>
+			</ModelTimeProperties>
+			<ReplicationsProperties>
+				<UseReplication>false</UseReplication>
+			</ReplicationsProperties>
+		</ParamVariationExperiment>
 	</Experiments>
 	<ModelResources>
 		<Resource>

@@ -317,6 +317,174 @@
               </ParameterEditor>
             </Properties>
           </Variable>
+          <Variable Class="Parameter">
+            <Id>1797885100000</Id>
+            <Name><![CDATA[collectTimes]]></Name>
+            <X>410</X>
+            <Y>30</Y>
+            <Label>
+              <X>-10</X>
+              <Y>15</Y>
+            </Label>
+            <PublicFlag>false</PublicFlag>
+            <PresentationFlag>false</PresentationFlag>
+            <ShowLabel>false</ShowLabel>
+            <Properties SaveInSnapshot="true" ModificatorType="STATIC">
+              <Type><![CDATA[boolean]]></Type>
+              <UnitType><![CDATA[NONE]]></UnitType>
+              <SdArray>false</SdArray>
+              <DefaultValue Class="CodeValue">
+                <Code><![CDATA[false]]></Code>
+              </DefaultValue>
+              <ParameterEditor>
+                <Id>1797885100001</Id>
+                <EditorContolType>TEXT_BOX</EditorContolType>
+                <MinSliderValue><![CDATA[0]]></MinSliderValue>
+                <MaxSliderValue><![CDATA[100]]></MaxSliderValue>
+                <DelimeterType>NO_DELIMETER</DelimeterType>
+              </ParameterEditor>
+            </Properties>
+          </Variable>
+          <Variable Class="Parameter">
+            <Id>1797885100002</Id>
+            <Name><![CDATA[timings]]></Name>
+            <X>410</X>
+            <Y>65</Y>
+            <Label>
+              <X>-10</X>
+              <Y>15</Y>
+            </Label>
+            <PublicFlag>false</PublicFlag>
+            <PresentationFlag>false</PresentationFlag>
+            <ShowLabel>false</ShowLabel>
+            <Properties SaveInSnapshot="true" ModificatorType="STATIC">
+              <Type><![CDATA[java.util.IdentityHashMap<Agent, double[]>]]></Type>
+              <UnitType><![CDATA[NONE]]></UnitType>
+              <SdArray>false</SdArray>
+              <DefaultValue Class="CodeValue">
+                <Code><![CDATA[new java.util.IdentityHashMap<Agent, double[]>()]]></Code>
+              </DefaultValue>
+              <ParameterEditor>
+                <Id>1797885100003</Id>
+                <EditorContolType>TEXT_BOX</EditorContolType>
+                <MinSliderValue><![CDATA[0]]></MinSliderValue>
+                <MaxSliderValue><![CDATA[100]]></MaxSliderValue>
+                <DelimeterType>NO_DELIMETER</DelimeterType>
+              </ParameterEditor>
+            </Properties>
+          </Variable>
+          <Variable Class="Parameter">
+            <Id>1797885100004</Id>
+            <Name><![CDATA[timingWriter]]></Name>
+            <X>410</X>
+            <Y>100</Y>
+            <Label>
+              <X>-10</X>
+              <Y>15</Y>
+            </Label>
+            <PublicFlag>false</PublicFlag>
+            <PresentationFlag>false</PresentationFlag>
+            <ShowLabel>false</ShowLabel>
+            <Properties SaveInSnapshot="true" ModificatorType="STATIC">
+              <Type><![CDATA[java.io.PrintWriter]]></Type>
+              <UnitType><![CDATA[NONE]]></UnitType>
+              <SdArray>false</SdArray>
+              <DefaultValue Class="CodeValue">
+                <Code><![CDATA[null]]></Code>
+              </DefaultValue>
+              <ParameterEditor>
+                <Id>1797885100005</Id>
+                <EditorContolType>TEXT_BOX</EditorContolType>
+                <MinSliderValue><![CDATA[0]]></MinSliderValue>
+                <MaxSliderValue><![CDATA[100]]></MaxSliderValue>
+                <DelimeterType>NO_DELIMETER</DelimeterType>
+              </ParameterEditor>
+            </Properties>
+          </Variable>
+          <Variable Class="Parameter">
+            <Id>1797885100006</Id>
+            <Name><![CDATA[lawU2]]></Name>
+            <X>410</X>
+            <Y>135</Y>
+            <Label>
+              <X>-10</X>
+              <Y>15</Y>
+            </Label>
+            <PublicFlag>false</PublicFlag>
+            <PresentationFlag>true</PresentationFlag>
+            <ShowLabel>true</ShowLabel>
+            <Properties SaveInSnapshot="true" ModificatorType="STATIC">
+              <Type><![CDATA[int]]></Type>
+              <UnitType><![CDATA[NONE]]></UnitType>
+              <SdArray>false</SdArray>
+              <DefaultValue Class="CodeValue">
+                <Code><![CDATA[0]]></Code>
+              </DefaultValue>
+              <ParameterEditor>
+                <Id>1797885100007</Id>
+                <EditorContolType>TEXT_BOX</EditorContolType>
+                <MinSliderValue><![CDATA[0]]></MinSliderValue>
+                <MaxSliderValue><![CDATA[100]]></MaxSliderValue>
+                <DelimeterType>NO_DELIMETER</DelimeterType>
+              </ParameterEditor>
+            </Properties>
+          </Variable>
+          <Variable Class="Parameter">
+            <Id>1797885100008</Id>
+            <Name><![CDATA[inputType]]></Name>
+            <X>410</X>
+            <Y>170</Y>
+            <Label>
+              <X>-10</X>
+              <Y>15</Y>
+            </Label>
+            <PublicFlag>false</PublicFlag>
+            <PresentationFlag>true</PresentationFlag>
+            <ShowLabel>true</ShowLabel>
+            <Properties SaveInSnapshot="true" ModificatorType="STATIC">
+              <Type><![CDATA[int]]></Type>
+              <UnitType><![CDATA[NONE]]></UnitType>
+              <SdArray>false</SdArray>
+              <DefaultValue Class="CodeValue">
+                <Code><![CDATA[0]]></Code>
+              </DefaultValue>
+              <ParameterEditor>
+                <Id>1797885100009</Id>
+                <EditorContolType>TEXT_BOX</EditorContolType>
+                <MinSliderValue><![CDATA[0]]></MinSliderValue>
+                <MaxSliderValue><![CDATA[100]]></MaxSliderValue>
+                <DelimeterType>NO_DELIMETER</DelimeterType>
+              </ParameterEditor>
+            </Properties>
+          </Variable>
+          <Variable Class="Parameter">
+            <Id>1797885100010</Id>
+            <Name><![CDATA[busySquareAreaAtStart]]></Name>
+            <X>410</X>
+            <Y>205</Y>
+            <Label>
+              <X>-10</X>
+              <Y>15</Y>
+            </Label>
+            <PublicFlag>false</PublicFlag>
+            <PresentationFlag>false</PresentationFlag>
+            <ShowLabel>false</ShowLabel>
+            <Properties SaveInSnapshot="true" ModificatorType="STATIC">
+              <Type><![CDATA[double[]]]></Type>
+              <UnitType><![CDATA[NONE]]></UnitType>
+              <SdArray>false</SdArray>
+              <DefaultValue Class="CodeValue">
+                <Code><![CDATA[new double[4]]]></Code>
+              </DefaultValue>
+              <ParameterEditor>
+                <Id>1797885100011</Id>
+                <EditorContolType>TEXT_BOX</EditorContolType>
+                <MinSliderValue><![CDATA[0]]></MinSliderValue>
+                <MaxSliderValue><![CDATA[100]]></MaxSliderValue>
+                <DelimeterType>NO_DELIMETER</DelimeterType>
+              </ParameterEditor>
+            </Properties>
+          </Variable>
         </Variables>
         <Connectors>
           <Connector>
@@ -937,6 +1105,38 @@
         </Connectors>
         <Functions>
           <Function AccessType="default" StaticFunction="false">
+            <ReturnModificator>RETURNS_VALUE</ReturnModificator>
+            <ReturnType><![CDATA[double]]></ReturnType>
+            <Id>1797883274825</Id>
+            <Name><![CDATA[sampleServiceU2]]></Name>
+            <X>-195</X>
+            <Y>115</Y>
+            <Label>
+              <X>-56</X>
+              <Y>-21</Y>
+            </Label>
+            <PublicFlag>false</PublicFlag>
+            <PresentationFlag>true</PresentationFlag>
+            <ShowLabel>true</ShowLabel>
+            <Body><![CDATA[switch (lawU2) {
+    case 0:
+        return exponential(1.0 / 8.5);
+
+    case 1:
+        return exponential(1.0 / 4.25)
+             + exponential(1.0 / 4.25);
+
+    case 2:
+        if (randomTrue(6.0 / 7.0)) {
+            return exponential(1.0 / 4.25);
+        }
+        return exponential(1.0 / 34.0);
+
+    default:
+        throw new IllegalArgumentException("lawU2 должен быть 0, 1 или 2");
+}]]></Body>
+          </Function>
+          <Function AccessType="default" StaticFunction="false">
             <ReturnModificator>VOID</ReturnModificator>
             <ReturnType><![CDATA[double]]></ReturnType>
             <Id>1797885000210</Id>
@@ -964,7 +1164,17 @@ queueAreaAtStart = new double[] {
 busyAreaAtStart = new double[] {
     t * d1.statsUtilization.mean(t), t * d2.statsUtilization.mean(t),
     t * d3.statsUtilization.mean(t), t * d4.statsUtilization.mean(t)
-};]]></Body>
+};
+if (collectTimes) {
+    com.anylogic.engine.analysis.StatisticsContinuous[] stats = {
+        d1.statsUtilization, d2.statsUtilization, d3.statsUtilization, d4.statsUtilization
+    };
+    for (int i = 0; i < stats.length; i++) {
+        double mean = stats[i].mean(t);
+        busySquareAreaAtStart[i] = t * (stats[i].variance(t) + mean * mean);
+    }
+}
+]]></Body>
           </Function>
           <Function AccessType="default" StaticFunction="false">
             <ReturnModificator>VOID</ReturnModificator>
@@ -1018,29 +1228,239 @@ boolean stableLoad = lambdaIn < 0.1;
 String meanWait = stableLoad ? Double.toString(meanQueue / throughput) : "";
 String meanStay = stableLoad ? Double.toString(meanPopulation / throughput) : "";
 
-java.nio.file.Path file = java.nio.file.Paths.get("results_3_3.csv");
+String extraFields = "";
+String extraValues = "";
+if (collectTimes) {
+    extraFields = "lawU2;inputType;";
+    extraValues = lawU2 + ";" + inputType + ";";
+}
+java.nio.file.Path file = java.nio.file.Paths.get(collectTimes ? "results_3_5_open.csv" : "results_3_3.csv");
 try {
     boolean header = !java.nio.file.Files.exists(file) || java.nio.file.Files.size(file) == 0;
     try (java.io.BufferedWriter writer = java.nio.file.Files.newBufferedWriter(
             file, java.nio.charset.StandardCharsets.UTF_8,
             java.nio.file.StandardOpenOption.CREATE, java.nio.file.StandardOpenOption.APPEND)) {
         if (header) {
-            writer.write("lambda_per_s;offeredLoadU1;measurementStart_s;end_s;arrivals;departures;"
+            writer.write(extraFields + "lambda_per_s;offeredLoadU1;measurementStart_s;end_s;arrivals;departures;"
                 + "populationStart;populationEnd;arrivalRate_per_s;throughput_per_s;"
-                + "u1;u2;u3;u4;Lq1;Lq2;Lq3;Lq4;Lq;populationMean;wait_s;stay_s");
+                + "u1;u2;u3;u4;Lq1;Lq2;Lq3;Lq4;Lq;populationMean;wait_s;stay_s"
+                + (collectTimes ? ";cvBusy1;cvBusy2;cvBusy3;cvBusy4" : ""));
             writer.newLine();
         }
-        writer.write(lambdaIn + ";" + (10 * lambdaIn) + ";" + measurementStart_s + ";" + t + ";"
+        writer.write(extraValues + lambdaIn + ";" + (10 * lambdaIn) + ";" + measurementStart_s + ";" + t + ";"
             + arrivals + ";" + departures + ";" + populationStart + ";" + populationEnd + ";"
             + arrivals / duration + ";" + throughput + ";"
             + utilization[0] + ";" + utilization[1] + ";" + utilization[2] + ";" + utilization[3] + ";"
             + queueMeans[0] + ";" + queueMeans[1] + ";" + queueMeans[2] + ";" + queueMeans[3] + ";"
-            + meanQueue + ";" + meanPopulation + ";" + meanWait + ";" + meanStay);
+            + meanQueue + ";" + meanPopulation + ";" + meanWait + ";" + meanStay
+            + (collectTimes ? busyCvFields(t, duration, utilization) : ""));
         writer.newLine();
     }
 } catch (java.io.IOException error) {
     throw new java.io.UncheckedIOException(error);
 }]]></Body>
+          </Function>
+          <Function AccessType="default" StaticFunction="false">
+            <ReturnModificator>VOID</ReturnModificator>
+            <ReturnType><![CDATA[double]]></ReturnType>
+            <Id>1797885100100</Id>
+            <Name><![CDATA[startQueueTiming]]></Name>
+            <X>65</X>
+            <Y>390</Y>
+            <Label>
+              <X>-56</X>
+              <Y>-21</Y>
+            </Label>
+            <PublicFlag>false</PublicFlag>
+            <PresentationFlag>false</PresentationFlag>
+            <ShowLabel>false</ShowLabel>
+            <Parameter>
+              <Id>1797885100200</Id>
+              <Name><![CDATA[agent]]></Name>
+              <Type><![CDATA[Agent]]></Type>
+            </Parameter>
+            <Body><![CDATA[// Часы заявки: начало цикла, накопленное ожидание, вход в очередь, начало обслуживания.
+double[] clock = timings.computeIfAbsent(agent, ignored -> new double[] {time(), 0, 0, 0});
+clock[2] = time();]]></Body>
+          </Function>
+          <Function AccessType="default" StaticFunction="false">
+            <ReturnModificator>VOID</ReturnModificator>
+            <ReturnType><![CDATA[double]]></ReturnType>
+            <Id>1797885100101</Id>
+            <Name><![CDATA[startServiceTiming]]></Name>
+            <X>170</X>
+            <Y>390</Y>
+            <Label>
+              <X>-56</X>
+              <Y>-21</Y>
+            </Label>
+            <PublicFlag>false</PublicFlag>
+            <PresentationFlag>false</PresentationFlag>
+            <ShowLabel>false</ShowLabel>
+            <Parameter>
+              <Id>1797885100204</Id>
+              <Name><![CDATA[agent]]></Name>
+              <Type><![CDATA[Agent]]></Type>
+            </Parameter>
+            <Body><![CDATA[double[] clock = timings.get(agent);
+clock[3] = time();
+clock[1] += clock[3] - clock[2];]]></Body>
+          </Function>
+          <Function AccessType="default" StaticFunction="false">
+            <ReturnModificator>VOID</ReturnModificator>
+            <ReturnType><![CDATA[double]]></ReturnType>
+            <Id>1797885100102</Id>
+            <Name><![CDATA[finishVisitTiming]]></Name>
+            <X>275</X>
+            <Y>390</Y>
+            <Label>
+              <X>-56</X>
+              <Y>-21</Y>
+            </Label>
+            <PublicFlag>false</PublicFlag>
+            <PresentationFlag>false</PresentationFlag>
+            <ShowLabel>false</ShowLabel>
+            <Parameter>
+              <Id>1797885100208</Id>
+              <Name><![CDATA[agent]]></Name>
+              <Type><![CDATA[Agent]]></Type>
+            </Parameter>
+            <Parameter>
+              <Id>1797885100209</Id>
+              <Name><![CDATA[node]]></Name>
+              <Type><![CDATA[int]]></Type>
+            </Parameter>
+            <Body><![CDATA[double[] clock = timings.get(agent);
+double start = measurementStart_s;
+if (start >= 0 && clock[2] >= start) {
+    writeTiming(node, clock[3] - clock[2], time() - clock[2]);
+}]]></Body>
+          </Function>
+          <Function AccessType="default" StaticFunction="false">
+            <ReturnModificator>VOID</ReturnModificator>
+            <ReturnType><![CDATA[double]]></ReturnType>
+            <Id>1797885100103</Id>
+            <Name><![CDATA[finishNetworkTiming]]></Name>
+            <X>380</X>
+            <Y>390</Y>
+            <Label>
+              <X>-56</X>
+              <Y>-21</Y>
+            </Label>
+            <PublicFlag>false</PublicFlag>
+            <PresentationFlag>false</PresentationFlag>
+            <ShowLabel>false</ShowLabel>
+            <Parameter>
+              <Id>1797885100212</Id>
+              <Name><![CDATA[agent]]></Name>
+              <Type><![CDATA[Agent]]></Type>
+            </Parameter>
+            <Body><![CDATA[double[] clock = timings.remove(agent);
+double start = measurementStart_s;
+if (start >= 0 && clock[0] >= start) {
+    writeTiming(0, clock[1], time() - clock[0]);
+}]]></Body>
+          </Function>
+          <Function AccessType="default" StaticFunction="false">
+            <ReturnModificator>VOID</ReturnModificator>
+            <ReturnType><![CDATA[double]]></ReturnType>
+            <Id>1797885100104</Id>
+            <Name><![CDATA[writeTiming]]></Name>
+            <X>485</X>
+            <Y>390</Y>
+            <Label>
+              <X>-56</X>
+              <Y>-21</Y>
+            </Label>
+            <PublicFlag>false</PublicFlag>
+            <PresentationFlag>false</PresentationFlag>
+            <ShowLabel>false</ShowLabel>
+            <Parameter>
+              <Id>1797885100216</Id>
+              <Name><![CDATA[scope]]></Name>
+              <Type><![CDATA[int]]></Type>
+            </Parameter>
+            <Parameter>
+              <Id>1797885100217</Id>
+              <Name><![CDATA[wait]]></Name>
+              <Type><![CDATA[double]]></Type>
+            </Parameter>
+            <Parameter>
+              <Id>1797885100218</Id>
+              <Name><![CDATA[stay]]></Name>
+              <Type><![CDATA[double]]></Type>
+            </Parameter>
+            <Body><![CDATA[if (timingWriter == null) {
+    try {
+        java.io.OutputStream file = new java.io.FileOutputStream("times_open_" + lawU2 + "_" + inputType + "_" + lambdaIn + ".csv.gz");
+        timingWriter = new java.io.PrintWriter(new java.io.BufferedWriter(new java.io.OutputStreamWriter(
+            new java.util.zip.GZIPOutputStream(file), java.nio.charset.StandardCharsets.UTF_8)));
+        timingWriter.println("scope;wait_ms;stay_ms");
+    } catch (java.io.IOException error) {
+        throw new java.io.UncheckedIOException(error);
+    }
+}
+timingWriter.println(scope + ";" + Math.round(1000 * wait) + ";" + Math.round(1000 * stay));]]></Body>
+          </Function>
+          <Function AccessType="default" StaticFunction="false">
+            <ReturnModificator>VOID</ReturnModificator>
+            <ReturnType><![CDATA[double]]></ReturnType>
+            <Id>1797885100105</Id>
+            <Name><![CDATA[closeTimings]]></Name>
+            <X>590</X>
+            <Y>390</Y>
+            <Label>
+              <X>-56</X>
+              <Y>-21</Y>
+            </Label>
+            <PublicFlag>false</PublicFlag>
+            <PresentationFlag>false</PresentationFlag>
+            <ShowLabel>false</ShowLabel>
+            <Body><![CDATA[if (timingWriter == null) throw new IllegalStateException("Нет индивидуальных измерений");
+timingWriter.close();
+if (timingWriter.checkError()) throw new IllegalStateException("Ошибка записи индивидуальных измерений");]]></Body>
+          </Function>
+          <Function AccessType="default" StaticFunction="false">
+            <ReturnModificator>RETURNS_VALUE</ReturnModificator>
+            <ReturnType><![CDATA[String]]></ReturnType>
+            <Id>1797885100106</Id>
+            <Name><![CDATA[busyCvFields]]></Name>
+            <X>695</X>
+            <Y>390</Y>
+            <Label>
+              <X>-56</X>
+              <Y>-21</Y>
+            </Label>
+            <PublicFlag>false</PublicFlag>
+            <PresentationFlag>false</PresentationFlag>
+            <ShowLabel>false</ShowLabel>
+            <Parameter>
+              <Id>1797885100224</Id>
+              <Name><![CDATA[end]]></Name>
+              <Type><![CDATA[double]]></Type>
+            </Parameter>
+            <Parameter>
+              <Id>1797885100225</Id>
+              <Name><![CDATA[duration]]></Name>
+              <Type><![CDATA[double]]></Type>
+            </Parameter>
+            <Parameter>
+              <Id>1797885100226</Id>
+              <Name><![CDATA[observed]]></Name>
+              <Type><![CDATA[double[]]]></Type>
+            </Parameter>
+            <Body><![CDATA[com.anylogic.engine.analysis.StatisticsContinuous[] stats = {
+    d1.statsUtilization, d2.statsUtilization, d3.statsUtilization, d4.statsUtilization
+};
+StringBuilder columns = new StringBuilder();
+for (int i = 0; i < stats.length; i++) {
+    double fullMean = stats[i].mean(end);
+    double second = (end * (stats[i].variance(end) + fullMean * fullMean)
+        - busySquareAreaAtStart[i]) / duration;
+    double variance = Math.max(0, second - observed[i] * observed[i]);
+    columns.append(';').append(Math.sqrt(variance) / observed[i]);
+}
+return columns.toString();]]></Body>
           </Function>
         </Functions>
         <AnalysisData/>
@@ -1082,7 +1502,7 @@ try {
               <Parameter>
                 <Name><![CDATA[interarrivalTime]]></Name>
                 <Value Class="CodeUnitValue">
-                  <Code><![CDATA[exponential(lambdaIn)]]></Code>
+                  <Code><![CDATA[inputType == 1 ? 1.0 / lambdaIn : exponential(lambdaIn)]]></Code>
                   <Unit Class="TimeUnits"><![CDATA[SECOND]]></Unit>
                 </Value>
               </Parameter>
@@ -1300,6 +1720,9 @@ try {
               </Parameter>
               <Parameter>
                 <Name><![CDATA[onEnter]]></Name>
+                <Value Class="CodeValue">
+                  <Code><![CDATA[if (collectTimes) startQueueTiming(agent);]]></Code>
+                </Value>
               </Parameter>
               <Parameter>
                 <Name><![CDATA[onAtExit]]></Name>
@@ -1399,9 +1822,15 @@ try {
               </Parameter>
               <Parameter>
                 <Name><![CDATA[onEnter]]></Name>
+                <Value Class="CodeValue">
+                  <Code><![CDATA[if (collectTimes) startServiceTiming(agent);]]></Code>
+                </Value>
               </Parameter>
               <Parameter>
                 <Name><![CDATA[onAtExit]]></Name>
+                <Value Class="CodeValue">
+                  <Code><![CDATA[if (collectTimes) finishVisitTiming(agent, 1);]]></Code>
+                </Value>
               </Parameter>
               <Parameter>
                 <Name><![CDATA[onExit]]></Name>
@@ -1645,6 +2074,9 @@ try {
               </Parameter>
               <Parameter>
                 <Name><![CDATA[onEnter]]></Name>
+                <Value Class="CodeValue">
+                  <Code><![CDATA[if (collectTimes) startQueueTiming(agent);]]></Code>
+                </Value>
               </Parameter>
               <Parameter>
                 <Name><![CDATA[onAtExit]]></Name>
@@ -1717,7 +2149,7 @@ try {
               <Parameter>
                 <Name><![CDATA[delayTime]]></Name>
                 <Value Class="CodeUnitValue">
-                  <Code><![CDATA[exponential(1.0 / 8.5)]]></Code>
+                  <Code><![CDATA[sampleServiceU2()]]></Code>
                   <Unit Class="TimeUnits"><![CDATA[SECOND]]></Unit>
                 </Value>
               </Parameter>
@@ -1741,9 +2173,15 @@ try {
               </Parameter>
               <Parameter>
                 <Name><![CDATA[onEnter]]></Name>
+                <Value Class="CodeValue">
+                  <Code><![CDATA[if (collectTimes) startServiceTiming(agent);]]></Code>
+                </Value>
               </Parameter>
               <Parameter>
                 <Name><![CDATA[onAtExit]]></Name>
+                <Value Class="CodeValue">
+                  <Code><![CDATA[if (collectTimes) finishVisitTiming(agent, 2);]]></Code>
+                </Value>
               </Parameter>
               <Parameter>
                 <Name><![CDATA[onExit]]></Name>
@@ -1839,6 +2277,9 @@ try {
               </Parameter>
               <Parameter>
                 <Name><![CDATA[onEnter]]></Name>
+                <Value Class="CodeValue">
+                  <Code><![CDATA[if (collectTimes) startQueueTiming(agent);]]></Code>
+                </Value>
               </Parameter>
               <Parameter>
                 <Name><![CDATA[onAtExit]]></Name>
@@ -1935,9 +2376,15 @@ try {
               </Parameter>
               <Parameter>
                 <Name><![CDATA[onEnter]]></Name>
+                <Value Class="CodeValue">
+                  <Code><![CDATA[if (collectTimes) startServiceTiming(agent);]]></Code>
+                </Value>
               </Parameter>
               <Parameter>
                 <Name><![CDATA[onAtExit]]></Name>
+                <Value Class="CodeValue">
+                  <Code><![CDATA[if (collectTimes) finishVisitTiming(agent, 3);]]></Code>
+                </Value>
               </Parameter>
               <Parameter>
                 <Name><![CDATA[onExit]]></Name>
@@ -2033,6 +2480,9 @@ try {
               </Parameter>
               <Parameter>
                 <Name><![CDATA[onEnter]]></Name>
+                <Value Class="CodeValue">
+                  <Code><![CDATA[if (collectTimes) startQueueTiming(agent);]]></Code>
+                </Value>
               </Parameter>
               <Parameter>
                 <Name><![CDATA[onAtExit]]></Name>
@@ -2132,9 +2582,15 @@ try {
               </Parameter>
               <Parameter>
                 <Name><![CDATA[onEnter]]></Name>
+                <Value Class="CodeValue">
+                  <Code><![CDATA[if (collectTimes) startServiceTiming(agent);]]></Code>
+                </Value>
               </Parameter>
               <Parameter>
                 <Name><![CDATA[onAtExit]]></Name>
+                <Value Class="CodeValue">
+                  <Code><![CDATA[if (collectTimes) finishVisitTiming(agent, 4);]]></Code>
+                </Value>
               </Parameter>
               <Parameter>
                 <Name><![CDATA[onExit]]></Name>
@@ -2194,6 +2650,9 @@ try {
             <Parameters>
               <Parameter>
                 <Name><![CDATA[onEnter]]></Name>
+                <Value Class="CodeValue">
+                  <Code><![CDATA[if (collectTimes) finishNetworkTiming(agent);]]></Code>
+                </Value>
               </Parameter>
               <Parameter>
                 <Name><![CDATA[destroyEntity]]></Name>
@@ -2358,23 +2817,126 @@ try {
         <BypassInitialScreen>true</BypassInitialScreen>
       </SimulationExperiment>
       <ParamVariationExperiment ActiveObjectClassId="1797856015799">
- <Id>1797885000250</Id><Name>LoadSweep</Name>
+        <Id>1797885000250</Id>
+        <Name>LoadSweep</Name>
+        <MaximumMemory>512</MaximumMemory>
+        <RandomNumberGenerationType>fixedSeed</RandomNumberGenerationType>
+        <CustomGeneratorCode>new Random()</CustomGeneratorCode>
+        <SeedValue>1</SeedValue>
+        <SelectionModeForSimultaneousEvents>LIFO</SelectionModeForSimultaneousEvents>
+        <LoadRootFromSnapshot>false</LoadRootFromSnapshot>
+        <InitialSetupCode>run();</InitialSetupCode>
+        <AfterSimulationRunCode>((Main) getEngine().getRoot()).saveOpenResults();</AfterSimulationRunCode>
+        <Presentation/>
+        <AllowParallelEvaluations>false</AllowParallelEvaluations>
+        <UseFreeformParameters>true</UseFreeformParameters>
+        <NumberOfRuns>4</NumberOfRuns>
+        <FreeformParamValue>
+          <Id>1797885000010</Id>
+          <Expression Class="CodeValue">
+            <Code><![CDATA[new double[]{0.08,0.09,0.095,0.105}[index]]]></Code>
+          </Expression>
+        </FreeformParamValue>
+        <FreeformParamValue>
+          <Id>1797885000012</Id>
+          <Expression Class="CodeValue">
+            <Code><![CDATA[60000.0]]></Code>
+          </Expression>
+        </FreeformParamValue>
+        <FreeformParamValue>
+          <Id>1797885000014</Id>
+          <Expression Class="CodeValue">
+            <Code><![CDATA[-1.0]]></Code>
+          </Expression>
+        </FreeformParamValue>
+        <FreeformParamValue>
+          <Id>1797885000016</Id>
+          <Expression Class="CodeValue">
+            <Code><![CDATA[0L]]></Code>
+          </Expression>
+        </FreeformParamValue>
+        <FreeformParamValue>
+          <Id>1797885000018</Id>
+          <Expression Class="CodeValue">
+            <Code><![CDATA[0]]></Code>
+          </Expression>
+        </FreeformParamValue>
+        <FreeformParamValue>
+          <Id>1797885000020</Id>
+          <Expression Class="CodeValue">
+            <Code><![CDATA[new double[4]]]></Code>
+          </Expression>
+        </FreeformParamValue>
+        <FreeformParamValue>
+          <Id>1797885000022</Id>
+          <Expression Class="CodeValue">
+            <Code><![CDATA[new double[4]]]></Code>
+          </Expression>
+        </FreeformParamValue>
+        <FreeformParamValue>
+          <Id>1797885100000</Id>
+          <Expression Class="CodeValue">
+            <Code><![CDATA[false]]></Code>
+          </Expression>
+        </FreeformParamValue>
+        <FreeformParamValue>
+          <Id>1797885100002</Id>
+          <Expression Class="CodeValue">
+            <Code><![CDATA[new java.util.IdentityHashMap<Agent, double[]>()]]></Code>
+          </Expression>
+        </FreeformParamValue>
+        <FreeformParamValue>
+          <Id>1797885100004</Id>
+          <Expression Class="CodeValue">
+            <Code><![CDATA[null]]></Code>
+          </Expression>
+        </FreeformParamValue>
+        <FreeformParamValue>
+          <Id>1797885100006</Id>
+          <Expression Class="CodeValue">
+            <Code><![CDATA[0]]></Code>
+          </Expression>
+        </FreeformParamValue>
+        <FreeformParamValue>
+          <Id>1797885100008</Id>
+          <Expression Class="CodeValue">
+            <Code><![CDATA[0]]></Code>
+          </Expression>
+        </FreeformParamValue>
+        <FreeformParamValue>
+          <Id>1797885100010</Id>
+          <Expression Class="CodeValue">
+            <Code><![CDATA[new double[4]]]></Code>
+          </Expression>
+        </FreeformParamValue>
+        <ModelTimeProperties>
+          <StopOption>Stop at specified time</StopOption>
+          <InitialDate>1797811200000</InitialDate>
+          <InitialTime>0.0</InitialTime>
+          <FinalTime>450000.0</FinalTime>
+        </ModelTimeProperties>
+        <ReplicationsProperties>
+          <UseReplication>false</UseReplication>
+        </ReplicationsProperties>
+      </ParamVariationExperiment>
+      <ParamVariationExperiment ActiveObjectClassId="1797856015799">
+ <Id>1797885100320</Id><Name>ServiceStudy</Name>
  <MaximumMemory>512</MaximumMemory>
  <RandomNumberGenerationType>fixedSeed</RandomNumberGenerationType>
- <CustomGeneratorCode>new Random()</CustomGeneratorCode>
- <SeedValue>1</SeedValue>
+ <CustomGeneratorCode>new Random()</CustomGeneratorCode><SeedValue>1</SeedValue>
  <SelectionModeForSimultaneousEvents>LIFO</SelectionModeForSimultaneousEvents>
  <LoadRootFromSnapshot>false</LoadRootFromSnapshot>
- <InitialSetupCode>run();</InitialSetupCode>
- <AfterSimulationRunCode>((Main) getEngine().getRoot()).saveOpenResults();</AfterSimulationRunCode>
+ <InitialSetupCode>run();</InitialSetupCode><AfterSimulationRunCode><![CDATA[Main measuredModel = (Main) getEngine().getRoot();
+measuredModel.closeTimings();
+measuredModel.saveOpenResults();]]></AfterSimulationRunCode>
  <Presentation/>
  <AllowParallelEvaluations>false</AllowParallelEvaluations>
  <UseFreeformParameters>true</UseFreeformParameters>
- <NumberOfRuns>4</NumberOfRuns>
- <FreeformParamValue><Id>1797885000010</Id><Expression Class="CodeValue"><Code><![CDATA[new double[]{0.08,0.09,0.095,0.105}[index]]]></Code></Expression></FreeformParamValue><FreeformParamValue><Id>1797885000012</Id><Expression Class="CodeValue"><Code><![CDATA[60000.0]]></Code></Expression></FreeformParamValue><FreeformParamValue><Id>1797885000014</Id><Expression Class="CodeValue"><Code><![CDATA[-1.0]]></Code></Expression></FreeformParamValue><FreeformParamValue><Id>1797885000016</Id><Expression Class="CodeValue"><Code><![CDATA[0L]]></Code></Expression></FreeformParamValue><FreeformParamValue><Id>1797885000018</Id><Expression Class="CodeValue"><Code><![CDATA[0]]></Code></Expression></FreeformParamValue><FreeformParamValue><Id>1797885000020</Id><Expression Class="CodeValue"><Code><![CDATA[new double[4]]]></Code></Expression></FreeformParamValue><FreeformParamValue><Id>1797885000022</Id><Expression Class="CodeValue"><Code><![CDATA[new double[4]]]></Code></Expression></FreeformParamValue><ModelTimeProperties>
+ <NumberOfRuns>6</NumberOfRuns>
+ <FreeformParamValue><Id>1797885000010</Id><Expression Class="CodeValue"><Code><![CDATA[new double[]{0.09432307656200616,0.09432307656200616,0.08999375983660672,0.08999375983660672,0.08999375983660672,0.08999375983660672}[index]]]></Code></Expression></FreeformParamValue><FreeformParamValue><Id>1797885000012</Id><Expression Class="CodeValue"><Code><![CDATA[60000.0]]></Code></Expression></FreeformParamValue><FreeformParamValue><Id>1797885000014</Id><Expression Class="CodeValue"><Code><![CDATA[-1.0]]></Code></Expression></FreeformParamValue><FreeformParamValue><Id>1797885000016</Id><Expression Class="CodeValue"><Code><![CDATA[0L]]></Code></Expression></FreeformParamValue><FreeformParamValue><Id>1797885000018</Id><Expression Class="CodeValue"><Code><![CDATA[0]]></Code></Expression></FreeformParamValue><FreeformParamValue><Id>1797885000020</Id><Expression Class="CodeValue"><Code><![CDATA[new double[4]]]></Code></Expression></FreeformParamValue><FreeformParamValue><Id>1797885000022</Id><Expression Class="CodeValue"><Code><![CDATA[new double[4]]]></Code></Expression></FreeformParamValue><FreeformParamValue><Id>1797885100000</Id><Expression Class="CodeValue"><Code><![CDATA[true]]></Code></Expression></FreeformParamValue><FreeformParamValue><Id>1797885100002</Id><Expression Class="CodeValue"><Code><![CDATA[new java.util.IdentityHashMap<Agent, double[]>()]]></Code></Expression></FreeformParamValue><FreeformParamValue><Id>1797885100004</Id><Expression Class="CodeValue"><Code><![CDATA[null]]></Code></Expression></FreeformParamValue><FreeformParamValue><Id>1797885100006</Id><Expression Class="CodeValue"><Code><![CDATA[new int[]{1,1,2,2,0,1}[index]]]></Code></Expression></FreeformParamValue><FreeformParamValue><Id>1797885100008</Id><Expression Class="CodeValue"><Code><![CDATA[new int[]{0,1,0,1,0,0}[index]]]></Code></Expression></FreeformParamValue><FreeformParamValue><Id>1797885100010</Id><Expression Class="CodeValue"><Code><![CDATA[new double[4]]]></Code></Expression></FreeformParamValue><ModelTimeProperties>
   <StopOption>Stop at specified time</StopOption>
   <InitialDate>1797811200000</InitialDate><InitialTime>0.0</InitialTime>
-  <FinalTime>450000.0</FinalTime>
+  <FinalTime>210000.0</FinalTime>
  </ModelTimeProperties>
  <ReplicationsProperties><UseReplication>false</UseReplication></ReplicationsProperties>
 </ParamVariationExperiment>
